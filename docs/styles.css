@@ -427,3 +427,79 @@ input[type="range"]::-moz-range-thumb {
   border: 2px solid var(--c-bg-cream);
   cursor: pointer;
 }
+
+/* ==========================================================
+   Mobile pass — collapse inline grids, tighten chrome, retune type.
+   Inline styles (gridTemplateColumns) are overridden via the [style*=]
+   attribute substring selector + !important. React serializes camelCase
+   to kebab-case in the rendered style attribute, so the match is reliable.
+   ========================================================== */
+
+@media (max-width: 760px) {
+  html, body { font-size: 17px; }
+
+  h1 { font-size: clamp(40px, 11vw, 64px); }
+  h2 { font-size: clamp(30px, 8.4vw, 52px); }
+  h3 { font-size: clamp(22px, 5.6vw, 30px); }
+
+  .lede { font-size: clamp(18px, 4.4vw, 22px); }
+  .body { font-size: 16px; line-height: 1.6; }
+  .hand { font-size: 22px; }
+
+  .chapter {
+    padding: 7vh 20px;
+    min-height: auto;
+  }
+  .chapter-inner { max-width: 100%; }
+
+  /* Collapse every inline-styled grid to a single column. Catches both
+     the chapter-inner itself (when it's a grid) and any descendant grids. */
+  .chapter-inner[style*="grid-template-columns"],
+  .chapter-inner [style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+    align-items: start !important;
+    margin-top: 28px !important;
+  }
+
+  /* Chrome — tighter, smaller brand */
+  .chrome { padding: 14px 16px; }
+  .brand { font-size: 14px; }
+  .brand .small { font-size: 9px; letter-spacing: 0.22em; }
+  .icon-btn { width: 36px; height: 36px; }
+
+  /* Rail — pull closer to edge, smaller dots */
+  .rail { right: 10px; gap: 8px; }
+  .rail-dot { padding: 3px 0; }
+  .rail-dot .dot { width: 5px; height: 5px; }
+  .rail-dot.active .dot { width: 8px; height: 8px; }
+
+  /* Splash — tighter spacing, finger-friendly button */
+  .splash-title { font-size: clamp(24px, 7vw, 32px); padding: 0 16px; }
+  .splash-sub { margin-top: 36px; padding: 0 16px; }
+  .splash-enter {
+    margin-top: 36px;
+    padding: 16px 32px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+  .splash-enter:hover { letter-spacing: 0.3em; }
+
+  /* Heading top-margin inside reveals — looks cramped on small screens */
+  h1, h2, h3 { margin-top: 0 !important; }
+}
+
+/* Narrow phones — additional dial-back for very small viewports */
+@media (max-width: 420px) {
+  .chapter { padding: 6vh 16px; }
+  .chrome { padding: 12px 14px; }
+  .rail { right: 6px; }
+  h1 { font-size: clamp(36px, 10.5vw, 56px); }
+  h2 { font-size: clamp(28px, 8vw, 44px); }
+}
+
+/* Reduce-motion users — strip large transforms in reveals */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html, body { scroll-behavior: auto; }
+}

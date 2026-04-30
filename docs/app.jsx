@@ -57,7 +57,6 @@ function App() {
 
   function enter() {
     setSplash(false);
-    setMuted(false);
   }
 
   return (
